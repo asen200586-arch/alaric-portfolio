@@ -1,0 +1,50 @@
+'use strict';
+// Empty fields have no verified value. Dates for campaigns describe the project window.
+const dossiers={
+ meta:{tools:'AIGC 画布、CapCut、剪映、After Effects|AIGC canvas, CapCut, Jianying, After Effects',period:'2026.06–08',role:'AI 参考图与视频生成、剪辑，参与脚本创作|AI reference images, video generation and editing. Co-wrote scripts.'},
+ wind:{tools:'ChatGPT、Nano Banana、可灵 3.0|ChatGPT, Nano Banana, Kling 3.0',role:'独立完成剧本、分镜、画面生成与配音|Solo production, from script and storyboards to generated shots and voiceover.'},
+ honor:{period:'2026.06–09',role:'参与 AI 素材制作、数字人解说与后期剪辑|AI asset production, digital presenter segments and editing.'},
+ rust:{period:'2026.08–09',role:'脚本、素材重组、英文包装与 AI 二创|Scripting, editing, English graphics and AI adaptation.'},
+ car:{role:'AI 影像创作（Alaric86）|AI filmmaking (Alaric86)'},
+ keyboard:{role:'AI 影像创作（Alaric86）|AI filmmaking (Alaric86)'},
+ fan:{tools:'ChatGPT、Seedance 2.5|ChatGPT, Seedance 2.5',role:'编剧、导演、后期制作|Writing, direction and post-production'},
+ neon:{tools:'可灵 2.0、ChatGPT|Kling 2.0, ChatGPT',role:'独立制作，含人物配音|Solo production including character voices'},
+ july:{full:'21:53',role:'联合摄影（伍恩扬、杨浩哲）|Co-cinematography by Enyang Wu and Haozhe Yang'},
+ north:{full:'17:26',role:'联合摄影|Co-cinematography'},
+ debt:{full:'29:57',role:'摄影、剪辑|Cinematography and editing'},
+ hospital:{tools:'After Effects',role:'独立完成后期制作|Sole post-production editor'},
+ ddg:{},school:{},campus:{role:'导演|Director'},shorts:{},
+ tv1:{equipment:'SONY A7M4、DJI RS3PRO|Sony A7 IV, DJI RS 3 Pro',tools:'剪映|Jianying',role:'摄影|Cinematography',period:'1 天|1 day'}
+};
+// The review for a multi-video project follows the active clip.
+const edits={
+ pixel:['参与 5 款游戏的广告制作。选自《CrownStone Survival》的这条竖屏广告，用上下分屏对照同一座城镇的白昼建设与夜间防御。|I worked on ads for five games. This vertical cut for CrownStone Survival contrasts daytime building with nighttime defense in a split screen.',
+ '生成的参考图里，角色与地形的边缘偶有模糊或穿插。反复调整提示词，仍难以精确修正局部。|Generated sprites sometimes overlapped with the terrain. Prompt changes alone could not reliably fix small areas.',
+ '我先手动清理参考图中的错位像素，再交给模型生成动态画面。写提示词时，用主体占画面的比例替代笼统的形容词。|I cleaned up misplaced pixels by hand before generating motion. In the prompt, I specified how much of the frame a subject should occupy.',
+ '修正后的边界在运动中更清晰，减少了人物与地形重叠对后续镜头的影响。|Cleaning up the reference made moving edges clearer and reduced visible overlap in later shots.'],
+ hunt:['竖屏游戏广告以“五发子弹能否完成挑战？”开场。剪辑将 AI 角色配音、弹药提示和游戏实录串在一起，最后以品牌落版收尾。|A vertical game ad opens with a question: can five bullets clear the challenge? AI character narration and animated cues guide the viewer through gameplay to the branded end card.',
+ '观众的视线集中在画面中央，容易忽略左上角的弹药栏。我用红色箭头标出位置，同时在下方突出“5 bullets”，让观众一眼看清挑战规则。|The small counter in the upper left competes with the action in the center. A red arrow points to the counter while “5 bullets” appears below, making the limit visible immediately.',
+ '开场的英文问句很短，配音、字幕和画面需要在两秒内对齐。我把 AI 角色配音拆成两个节拍，先强调数量，再接问句，字幕跟着语气分两次出现。|The opening question leaves about two seconds to align the AI voice, captions and picture. I timed the captions to two beats in the delivery, emphasizing the number before revealing the question.',
+ '结算画面信息密集，我用闪光过渡到林地背景，把游戏标志放在上方，“PLAY GAME”放在下方。光效退去后留出停顿，让游戏名和按钮都能看清。|A flash bridges the busy results screen and a forest backdrop. The game logo sits above the “PLAY GAME” prompt. A short hold after the flash gives viewers time to read both.'],
+ gameplay:['面向北美玩家的竖屏实机短片，保留第一人称采集与野外行动的节奏。|A vertical gameplay cut for North American audiences follows gathering and outdoor action in first person.',
+ '横向游戏视野在竖屏中容易丢失动作信息。|A vertical crop can hide important actions.',
+ '将操作目标留在画面中部，用实机动作衔接前后的场景。|The edit keeps the target near the center and connects scenes through player movement.',
+ '交付 9∶16 竖屏样片。约第 9 秒用游戏标志衔接两个场景，再切回第一人称操作。|The vertical 9:16 cut uses the game logo at around nine seconds to bridge scenes before returning to first-person action.'],
+ rust:['以角色对话重构游戏场景，让人物反应推动情节。本站展示的是中文字幕版本。|A character-driven reinterpretation of the game. This cut retains its Chinese subtitles.',
+ '离开实机界面后，观众如何判断人物之间的关系？|How can viewers read the relationship without a game interface?',
+ '双人构图先交代站位，再切入表情特写，将停顿留给听者的反应。|A two-shot establishes positions before close-ups give the listener time to react.',
+ '同一题材形成实机演示与角色叙事两种剪法。|The two cuts explore gameplay and character storytelling.'],
+ car:[null,'夜景中的深色车身容易和背景融在一起。|A dark car can disappear into a night scene.',
+ '用侧面反光勾勒车身，再切到车灯和隧道追车镜头，靠高光移动带出速度。|Side reflections trace the silhouette. A headlight close-up leads into a tunnel tracking shot where moving highlights convey speed.',
+ '车身轮廓、材质和速度分别由不同尺度的光线变化呈现。|The changing scale of light reveals shape, finish and speed.'],
+ keyboard:[null,'一次按键转瞬即逝，如何呈现内部结构的变化？|How can a fleeting keystroke reveal its mechanism?',
+ '从单个轴体的纵向拆解，过渡到整副键盘的分层，再切回双手打字。|The switch comes apart vertically. The view widens to the keyboard layers before returning to typing.',
+ '由局部到整体的镜头顺序，把触感对应到具体部件。|The progression links the feel of a key to its components.'],
+ fan:[null,'如何让追逐与对话共享一段连贯的节奏？|How can a chase and a conversation share one rhythm?',
+ '先以城市远景建立运动方向，再用双人构图放慢节奏，在人物反应处停留。|A city view establishes direction. A two-shot slows the pace, then the edit holds on a reaction.',
+ '动作之后留出情绪停顿。该片为个人同人二创，非官方作品。|The reaction creates a pause after the action. This is an unofficial fan edit.'],
+ school:[null,'校园环境和学生状态怎样在同一支片子里展开？|How can a campus portrait also show student life?',
+ '用校门和教学楼确定地点，进入教室后转向师生互动，最后回到户外集体活动。|The school entrance establishes place. Classroom interactions bring the camera closer before the edit returns outdoors.',
+ '从场所到人物再到集体，观众可以顺着空间变化认识学校。|The changing scale connects the campus, individual students and the wider group.'],
+ eye:['爱尔眼科竖屏信息流广告，以机构外景和人物口播介绍主题。|A vertical Aier Eye Hospital ad combines an exterior view with an on-camera introduction.','竖屏画面需要容纳口播与字幕。|The speaker and captions share a narrow frame.','以外景交代地点，再用稳定的中景承接口播和字幕。|An exterior establishes the setting before a steady medium shot carries the presentation.','画面始终保留人物表情和字幕阅读区。|The framing leaves room for expressions and captions.']
+};

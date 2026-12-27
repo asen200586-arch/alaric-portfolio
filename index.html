@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C0C0C">
+<script>
+try{if(localStorage.getItem('alaric.theme')==='light')document.documentElement.dataset.theme='light'}catch{}
+</script>
+<title>伍恩扬 ALARIC — 作品集</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="brief.css">
+<link rel="stylesheet" href="case-notes.css">
+<link rel="stylesheet" href="editor.css">
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<svg style="position:absolute" width="0" height="0" aria-hidden="true"><defs>
+<clipPath id="headShape" clipPathUnits="objectBoundingBox"><path id="outline" transform="scale(0.000797448166)" d="M0 0H1254V706H783L758 720L742 725C712 745 684 758 665 766Q632 780 600 767C573 755 548 742 521 724L502 717L481 706H0Z"/></clipPath>
+<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#646973"/><stop offset="1" stop-color="#BBCCD7"/></linearGradient>
+</defs></svg>
+<main class="hero">
+<nav class="links" aria-label="Portfolio">
+ <button data-page="about">About</button>
+ <button data-page="ai">AIGC</button>
+ <button data-page="ops">Social</button>
+ <button data-page="film">Films</button>
+</nav>
+<h1 class="word" aria-label="HI, I'M ALARIC">
+ <div class="zh-title"><span>你好，我是</span> <b>ALARIC</b></div>
+ <div class="lettering" aria-hidden="true">
+  <div class="large-title" style="height:100%"><svg viewBox="0 -134 1400 159" preserveAspectRatio="none"><text fill="url(#metal)">HI, I'M ALARIC</text></svg></div>
+  <div class="small-title" style="height:100%"><svg viewBox="0 -134 600 159" preserveAspectRatio="none"><text fill="url(#metal)">HI, I'M</text></svg><svg viewBox="0 -134 710 140" preserveAspectRatio="none"><text fill="url(#metal)">ALARIC</text></svg></div>
+ </div>
+</h1>
+<div class="portrait">
+ <img id="portraitImage" alt="Alaric's smiling digital portrait"  draggable="false">
+ <canvas id="face" aria-hidden="true"></canvas>
+ <button id="touch" aria-label="Drag to stretch my face, tap my cheek to wink or tap my hair to change its color."></button>
+</div>
+<div class="identity">
+ <p><span><span>以镜头</span>记录真实</span><span><span>用 <b>AI</b></span>构建想象</span></p>
+</div>
+<div class="hero-actions">
+ <button class="language" type="button" aria-label="Switch to English">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+   <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/>
+  </svg>
+  <span>EN</span>
+ </button>
+ <button class="contact" data-page="work"><svg width="13" height="15" viewBox="0 0 13 15" fill="currentColor" aria-hidden="true"><path d="M1 0L13 7.5 1 15Z"/></svg> Play</button>
+</div>
+</main>
+<div id="portfolio" hidden>
+<header class="bar">
+<button class="brand" data-page="home" aria-label="返回封面"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.7 2.8a2 2 0 0 1 2.6 0l8.4 7.1a1.2 1.2 0 0 1-.8 2.1H20v8a1.5 1.5 0 0 1-1.5 1.5H14.4V15a.8.8 0 0 0-.8-.8h-3.2a.8.8 0 0 0-.8.8v6.5H5.5A1.5 1.5 0 0 1 4 20v-8h-.9a1.2 1.2 0 0 1-.8-2.1z"/></svg>ALARIC</button>
+<button id="back" data-page="work">← Overview</button>
+<div id="transport"><button id="reel" aria-label="Pause ribbon">Ⅱ</button><button id="skip">View grid</button></div>
+<div class="right"><button class="language" type="button">EN</button><button data-page="about">About</button><a href="mailto:asen200586@gmail.com"><i></i> Let's talk</a></div>
+</header>
+<main id="work">
+<section id="stage" aria-label="Selected work">
+<h1 lang="en" aria-label="Craft in Motion"><div class="hl" id="l1" aria-hidden="true"><span>CRAFT IN</span></div><div class="hl" id="l2" aria-hidden="true"><span>MOTION</span></div></h1>
+<div id="cap" lang="en">Selected work<br>Alaric Wu</div>
+<canvas id="gl" aria-hidden="true"></canvas><div id="grid"></div>
+<div id="meter"><span>01</span><input type="range" min="0" max="1000" value="0" aria-label="Ribbon progress"><span>06</span></div>
+</section>
+<nav id="chapters" aria-label="Explore by category"></nav>
+</main>
+<main id="section"></main>
+</div>
+<dialog id="panel" aria-labelledby="panelTitle"><div class="panelActions"><button class="close" aria-label="Close">×</button><button class="language floating">EN</button></div><div id="content"></div></dialog>
+<dialog id="preferences" aria-labelledby="settingsTitle"></dialog>
+<dialog id="zoom"><button aria-label="关闭">×</button><img alt=""></dialog>
+<script src="portrait.js"></script>
+<script src="face.js"></script>
+<script src="media.js"></script>
+<script src="content.js"></script>
+<script src="cases.js"></script>
+<script src="dossiers.js"></script>
+<script src="scenes.js"></script>
+<script src="prompts.js"></script>
+<script src="production.js"></script>
+<script src="case-notes.js"></script>
+<script src="brief.js"></script>
+<script src="copy.js"></script>
+<script src="editor.js"></script>
+<script src="site.js"></script>
+</body></html>

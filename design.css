@@ -1,0 +1,243 @@
+/* One 4px rhythm. Outer gutters, section breaks, columns, then related items. */
+:root{
+ --unit:4px;--pair:8px;--compact:12px;--stack:16px;--gutter:24px;--group:32px;--edge:48px;
+ --surface:#101012;--rail:#19191e;--outline:#ffffff42;--muted:#bcb9ca;--highlight:#d6c2ff;
+}
+@media(min-width:1600px){:root{--edge:64px}}
+@media(max-width:1100px){:root{--edge:32px}}
+@media(max-width:730px){:root{--edge:20px;--group:24px;--gutter:16px;--stack:12px}}
+@media(max-width:370px){:root{--edge:16px}}
+.hero-actions,.hero-actions .language,.brand,.contact{gap:var(--pair)}
+.hero-actions .contact{padding-inline:40px}
+.hero-actions .language{height:44px}
+.bar{gap:var(--gutter)}
+.right,#transport{gap:var(--stack)}
+.right a,.switch button{gap:var(--pair);padding-inline:16px}
+#chapters button:not(:first-child){padding-left:var(--gutter)}
+#chapters button:not(:last-child){padding-right:var(--gutter)}
+#chapters strong{margin-top:var(--pair)}
+#chapters small{display:block}
+#section{padding-top:var(--stack)}
+.intro{margin:var(--group) 0 48px;gap:var(--compact)}
+.intro sup{margin:8px 0 0 8px}
+.catalog{gap:48px var(--gutter);align-items:start}
+.catalog .caption{margin-top:var(--stack);gap:var(--pair)}
+.caption>div{display:grid;gap:var(--unit)}
+.caption h2{margin:0;line-height:1.28}
+.caption small,.credit{line-height:1.4}
+#grid button span{padding:40px 12px 12px}
+.art .action,.sampleSlot .sampleLink{bottom:12px;right:12px}
+.sampleSlot .sampleLink{left:12px;right:auto}
+.sampleCard .art .action,.sampleSlot .sampleLink{bottom:12px}
+.art .badge{top:12px;left:12px}
+:is(.film,.ai) .art .badge{right:12px;padding:4px 8px}
+footer{margin-top:64px;padding:var(--group) 0}
+
+/* Sticky rail and body have a single shared inset. */
+#panel{--box:var(--group);padding:0 var(--box) var(--box);background:var(--surface)}
+#panel .panelActions button{margin:12px 0 0;width:44px;height:44px}
+#panel:not(.writing) #content>small{
+ display:flex;align-items:center;line-height:20px;padding:12px calc(var(--box) + 108px) 12px var(--box);
+ min-height:68px;background:var(--surface)
+}
+#panel #panelTitle{margin:8px 0 var(--gutter);padding:0}
+#panel #panelTitle:is(.workName,.caseName),.debutDate{margin-bottom:var(--gutter)}
+#panel #panelTitle.workName.debut{gap:8px 16px;margin-bottom:8px}
+#panel .filters,.postPicker{gap:var(--pair);margin-bottom:var(--gutter)}
+.filters button,.linksRow>*{padding:8px 16px;min-height:44px}
+#panel .cols,#panel.cuts .cols,.rustMatrix{gap:var(--group)}
+.opsReview{column-gap:var(--group);row-gap:0}
+@media(max-width:900px){.opsReview{row-gap:var(--gutter)}}
+#panel .records>div,#panel .opsReview .records>div{padding:12px 0;column-gap:var(--compact);line-height:1.5}
+.synopsis{padding-top:var(--compact)}
+#panel .synopsis small,#panel .thoughts small{display:block}
+#panel .synopsis p,#panel .thoughts p,#panel .reviewResult p{margin:var(--unit) 0 0}
+#panel .review,#panel .rustMatrix,.opsReview,.reviewResult{margin-top:var(--group);padding-top:var(--gutter)}
+#panel.launch .opsReview{margin-top:0}
+.opsReview{padding-bottom:var(--stack)}
+#panel.cuts .cutReview .records{column-gap:var(--group)}
+.reviewHead{margin-bottom:var(--stack);gap:8px 16px}
+.shotStrip,.thoughts,.meta .editBreakdown .shotStrip,.boards,.evidence,.research,.beats,#panel.launch .research{gap:var(--stack)}
+.shotStrip .still span{bottom:8px;left:8px;padding:4px 8px}
+.shotLabel{margin-top:var(--pair)}
+.boards img{margin-bottom:var(--pair)}
+.thoughts{margin-top:var(--gutter)}
+.thoughts>div{padding-top:var(--compact)}
+#panel .controls,.promptShelf,.filmPlayer{margin-top:var(--group)}
+.controls{padding-top:var(--gutter)}
+#panel .opsReview h3{margin-bottom:var(--stack)}
+#panel :is(.review,#content)>h3{margin:var(--group) 0 var(--stack)}
+.promptHeading,.flowHeading{margin:var(--group) 0 var(--stack);gap:var(--pair)}
+.promptBlock summary{padding:16px 0}
+.promptMenu{gap:8px;margin-bottom:16px}
+.promptMenu button,.takeNav button,.flowHeading button,.fullStart{padding:8px 16px}
+.promptText b{margin-top:16px}
+.script article{padding:var(--stack)}
+.script blockquote{margin-top:var(--pair)}
+.rustMatrix li{gap:8px;padding-block:12px}
+.rustTiles{gap:var(--unit)}
+.takeNav{gap:8px;margin-top:12px}
+#panel.matrix .channelShowcase{column-gap:var(--gutter)}
+.postPicker button{gap:var(--pair);padding:8px}
+.postPicker{margin-bottom:var(--pair)}
+.channelShowcase .account{margin-top:var(--stack)}
+.channelShowcase .metrics{gap:var(--gutter)}
+#panel .postPicker small{margin-bottom:4px}
+.matrixSummary{border-top:1px solid var(--line);margin-top:var(--group);padding-top:var(--gutter)}
+.matrixSummary header{display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+#panel .matrixSummary h3{margin:0}
+.matrixSummary header span,.matrixSummary thead,.matrixSummary td div>span[aria-hidden]{color:var(--muted);font-size:13px}
+#panel .matrixSummary p{margin:var(--pair) 0 var(--gutter)}
+.matrixSummary table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.matrixSummary caption{text-align:left;font-weight:600;margin-bottom:var(--pair);line-height:1.5}
+.matrixSummary .trackingNote{display:inline-block;color:var(--muted);font-size:13px;font-weight:400}
+.matrixSummary :is(th,td){padding:12px 8px;text-align:right;border-bottom:1px solid var(--line);font-weight:inherit}
+.matrixSummary th:first-child{text-align:left;padding-left:0}
+.matrixSummary tr>:last-child{padding-right:0}
+.matrixSummary td div{display:flex;align-items:center;justify-content:flex-end;gap:var(--compact)}
+.matrixSummary tbody tr:first-child{font-weight:650;font-size:18px}
+.matrixSummary tbody tr:first-child td:nth-last-child(-n+2){color:var(--highlight)}
+#panel .matrixSummary .source{margin:var(--compact) 0 0;font-size:13px;line-height:1.6}
+@media(max-width:650px){
+ .matrixSummary table,.matrixSummary caption,.matrixSummary tbody{display:block}
+ .matrixSummary .trackingNote{display:block;margin-top:4px}
+ .matrixSummary thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .matrixSummary tbody tr{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+ .matrixSummary tbody tr:first-child{font-size:16px;border-top:1px solid var(--line)}
+ .matrixSummary :is(th,td){border:none;padding:0}
+ .matrixSummary tbody td:nth-child(2){grid-area:2/1/3/-1;color:var(--muted);font-size:14px;font-weight:400}
+ .matrixSummary td div{justify-content:flex-start}
+ .matrixSummary tbody th{grid-area:1/1}
+ .matrixSummary tbody td:nth-child(3){grid-area:1/2}
+ .matrixSummary tbody td:last-child{grid-area:1/3}
+}
+.pipeline h4{margin:8px 0}
+#panel .pipeline p{margin:4px 0}
+.pipeline li{padding-bottom:var(--stack);gap:var(--stack)}
+.formatChoices{margin:16px 0 12px}
+#panel .filters.formatChoices{margin-bottom:var(--compact)}
+.beats>div{padding:16px 4px 0}
+.beats h4{margin-top:8px}
+.launchSamples{padding:0 0 var(--group)}
+.clipList button{gap:8px;padding:16px 12px}
+#panel.launch .research article{padding-top:var(--compact)}
+#panel.launch .research p{margin:4px 0 12px}
+#panel.writing #content>small{margin-bottom:16px}
+.editBar{gap:8px;min-height:68px;padding-block:8px}
+.editBar button{padding-inline:12px}
+.editBar [role=status]{margin-left:4px}
+#panel .breakdown [data-copy]{margin:0}
+
+/* About: only the rows contribute vertical spacing within the work history. */
+#panel.about #panelTitle{margin-bottom:12px}
+#panel.about p{margin:0}
+.about .breakdown{margin:var(--gutter) 0 var(--stack);border-top:1px solid var(--line)}
+.about .breakdown p{padding:16px 0;gap:16px}
+.about .actions{margin-top:var(--gutter);align-items:center;gap:var(--compact)}
+.about .actions>:is(a,button){display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;min-height:44px;font-size:14px}
+#settingsButton{margin-left:auto}
+#preferences{width:min(420px,92vw);padding:var(--gutter);background:var(--surface);border-color:var(--line)}
+#preferences::backdrop{background:#0006;backdrop-filter:blur(6px)}
+#preferences header,.settingRow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#preferences h2{margin:0;font-size:24px;font-weight:650}
+.dismiss{width:40px;height:40px;border:1px solid var(--outline);border-radius:50%;font-size:24px}
+.settingRow{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+.choices{display:flex;gap:4px;padding:4px;border-radius:24px;background:var(--rail)}
+.choices button{height:36px;width:80px;font-size:14px;border-radius:20px;color:var(--muted)}
+.choices button:hover,.dismiss:hover{color:var(--highlight)}
+.choices [aria-pressed=true],.choices [aria-pressed=true]:hover{background:var(--ink);color:var(--surface)}
+@media(max-width:980px){
+ .bar,.right,#transport{gap:8px}
+ .brand{gap:4px}
+ .right a,.switch button{padding-inline:12px}
+}
+@media(max-width:730px){
+ .hero-actions .contact{padding-inline:20px}
+ #panel{--box:16px}
+ #panel .cols,#panel.cuts .cols{gap:var(--gutter)}
+ #panel .records>div,#panel .opsReview .records>div{padding:8px 0;column-gap:8px}
+ .catalog{row-gap:32px}
+ .intro{margin:24px 0 32px}
+ footer{margin-top:40px}
+ .thoughts>div{padding-top:8px}
+ .shotStrip .still span{left:4px;bottom:4px;padding:4px}
+ .shotStrip.wide button{gap:12px}
+ .rustMatrix li{padding:8px 0}
+ .postPicker button{padding:4px}
+ .channelShowcase .metrics{gap:8px 12px}
+ .channelShowcase .account{margin-top:0}
+ #panel .channelShowcase .source{margin-top:12px}
+ .actions{flex-wrap:wrap}
+ .filters button,.linksRow>*,.flowHeading button,.takeNav button{padding:8px 12px;min-height:40px}
+ .switch{gap:8px}
+ .bar{padding-inline:var(--edge)}
+}
+@media(max-width:650px){
+ #chapters button:not(:first-child),#chapters button:not(:last-child){padding-inline:0;gap:16px}
+ #chapters strong{margin:0}
+ .editBar{min-height:108px;grid-template-rows:48px auto;gap:8px}
+ .editBar button{padding-inline:8px}
+ .about .breakdown p{padding:12px 0}
+ .about .breakdown b{margin-bottom:4px}
+ #panel.about .breakdown b[data-copy]{margin-bottom:8px}
+ .about .actions{gap:8px}
+ .about .actions>:is(a,button){padding-inline:12px}
+ .about .actions a:first-child{width:100%}
+ .formatChoices button{padding:8px 4px}
+ .bar,.right,.bar .right,#transport{gap:4px}
+ .bar .right a{padding-inline:8px}
+ .brand{font-size:14px}
+}
+@media(max-width:380px){
+ .bar{padding-inline:8px}
+ .bar .right a,.switch button{padding-inline:8px}
+ .editBar{gap:8px 4px}
+ .choices button{width:64px;font-size:13px}
+ .settingRow{font-size:13px;gap:4px}
+ .hero-actions .contact{padding-inline:12px}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #chapters button:not(:first-child){padding-left:12px}
+ #chapters button:not(:last-child){padding-right:12px}
+}
+
+/* Light surfaces preserve the colour of artwork and the white video overlays. */
+:root[data-theme=light]{
+ color-scheme:light;--black:#fafaf9;--ink:#202125;--accent:#e3d9ff;--muted:#585965;
+ --surface:#fff;--rail:#f1f1f5;--outline:#26243645;--highlight:#6743a1
+}
+[data-theme=light] :is(#portfolio,dialog){
+ --bg:#fafaf9;--ink:#19191e;--mid:#5c5b64;--line:#2926382b
+}
+[data-theme=light] dialog{border-color:var(--line);box-shadow:0 24px 80px #21253b30}
+[data-theme=light] #panel{scrollbar-color:#bbb9c5 transparent}
+[data-theme=light] #panel::backdrop{background:#d8d9e1aa}
+[data-theme=light] #preferences::backdrop{background:#25263530}
+[data-theme=light] #metal stop:first-child{stop-color:#272934}
+[data-theme=light] #metal stop:last-child{stop-color:#707888}
+[data-theme=light] .zh-title :is(b,span){background-image:linear-gradient(#272934,#707888)}
+[data-theme=light] :is(button,a):focus-visible{outline-color:var(--highlight)}
+[data-theme=light] :is(.hero-actions .language,.actions a,.actions button,.right a,#reel,.controls button,.filters button,.linksRow>*,.flowHeading button,.takeNav button,.fullStart,.editBar button){border-color:var(--outline)}
+[data-theme=light] :is(.hero-actions .language:hover,.clipList button:hover){background:var(--rail)}
+[data-theme=light] :is(.actions a:first-child,.switch button[aria-pressed=true],.switch button:hover,.right a:hover,#reel:hover,.filters button[aria-pressed=true],.linksRow a,.promptMenu button[aria-pressed=true],.controls button:hover,.takeNav button:hover,.flowHeading button:hover){
+ color:white;background:var(--ink)
+}
+[data-theme=light] #meter input{background:linear-gradient(var(--outline),var(--outline)) center / 100% 1px no-repeat}
+[data-theme=light] #meter input::-webkit-slider-thumb{background:var(--ink)}
+[data-theme=light] #panel .panelActions button{background:var(--surface);color:var(--ink);border-color:var(--outline)}
+[data-theme=light] #panel .panelActions button:hover{color:white;background:var(--ink)}
+[data-theme=light] :is(.intro p,.credit,.records dt,.clipList button,.debutDate,.promptBlock summary span,.rustMatrix li span,.records .missing,.editBar [role=status]),
+[data-theme=light] #panel :is(small,.source,.rebuildNote,.synopsis small){color:var(--muted)}
+[data-theme=light] #panel :is(p,.role,.records dd,.opsReview strong,.promptText,.fullStart,.logic p){color:#363540}
+[data-theme=light] :is(.debutTitle,.right .language,.rustMatrix em,.takeNav span,.documentImage b,.filmPlayer header button,.script article b,.promptText b,.mediaHeading a,.mediaHeading span,.promptBlock[open] summary,.promptBlock summary:hover),
+[data-theme=light] #panel :is(.thoughts small,.rustMatrix>div:first-child small,.postTitle small,.shotStrip .trailerCue,.shotStrip button:hover .shotLabel),
+[data-theme=light] :is(#chapters,.catalog) button:hover small{color:var(--highlight)}
+[data-theme=light] #panel :is(.postPicker button[aria-pressed=true],.clipList button[aria-pressed=true],.pipeline li>small,.logic,.fullStart:hover){background:#f2edfc;border-color:#aa91d1;color:#513078}
+[data-theme=light] .pipeline li:not(:last-child):before{background:#d2c7e7}
+[data-theme=light] .script article{background:var(--rail)}
+[data-theme=light] #panel .editBar{background:var(--surface)}
+[data-theme=light] #panel .editBar button{color:var(--ink)}
+[data-theme=light] #panel .editBar button:enabled:hover{background:#ede6fc;color:#462573}
+[data-theme=light] #panel [data-copy]{outline-color:#7557a673;caret-color:#523d78}
+[data-theme=light] #panel [data-copy]:focus{outline-color:#7557a6}
+[data-theme=light] #panel .editBar .warning{color:#8f4604}
