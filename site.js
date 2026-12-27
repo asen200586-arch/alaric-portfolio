@@ -139,7 +139,7 @@ function catalog(){
  copyEditor.syncList();
 }
 function stopVideo(){
- for(const v of panel.querySelectorAll('video')){clearTimeout(v.guard);v.pause();v.removeAttribute('src');v.load();v.remove()}
+ for(const v of panel.querySelectorAll('video')){resetPlayback(v);v.pause();v.removeAttribute('src');v.load();v.remove()}
 }
 function screen(k){
  let [time,[w,h]]=media[k];
@@ -215,15 +215,11 @@ function flipTake(playIfRunning=true,target){
  if(resumeClip)start(next);
 }
 function start(k,at){
- const v=$('#panel video');if(!v)return;
- clearTimeout(v.guard);v.guard=setTimeout(()=>{if(v.isConnected&&v.readyState===0)error()},30000);
- const error=()=>{if(v.isConnected&&v.hasAttribute('src')){$('.retry').hidden=false;$('.playFilm').hidden=true}};
- v.onerror=error;v.controls=true;
- if(!v.hasAttribute('src')||v.error||!$('.retry').hidden){v.src='https://github.com/asen200586-arch/alaric-portfolio/releases/download/media-v1/'+k+'.mp4'}
- if(at!=null)v.currentTime=at;
- $('.playFilm').hidden=true;$('.retry').hidden=true;
- v.onplaying=()=>{clearTimeout(v.guard);if(v.isConnected)$('.retry').hidden=true};
- v.play().catch(e=>{if(e.name!=='AbortError')error()});
+ const v=$('#panel .player video');if(!v)return;
+ const retry=v.parentElement.querySelector('.retry'),reload=!retry.hidden;
+ v.parentElement.querySelector('.playFilm').hidden=true;
+ retry.hidden=true;
+ playMedia(v,k,at,()=>{retry.hidden=false},()=>{retry.hidden=true},reload);
 }
 function details(w){
  const k=w.files[index],ids=list(page),n=ids.indexOf(w.id),ops=w.section==='ops';

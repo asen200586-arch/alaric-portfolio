@@ -153,16 +153,13 @@ function playFeature(button){
  setFeatureTitle(box);
  message.hidden=true;
  const failed=()=>{message.hidden=false;message.textContent=tr('无法播放正片，请检查网络后重新选择镜头。|Could not play the film. Check your connection and reselect a shot.')};
- v.onerror=failed;
- if(!v.hasAttribute('src')||v.error)v.src='https://github.com/asen200586-arch/alaric-portfolio/releases/download/media-v1/features-'+item+'.mp4';
- v.currentTime=Number(box.dataset.at);
- v.play().catch(e=>{if(e.name!=='AbortError')failed()});
+ playMedia(v,'features-'+item,Number(box.dataset.at),failed,()=>{message.hidden=true});
  v.focus({preventScroll:true});
  box.scrollIntoView({block:'center',behavior:reduce.matches?'instant':'smooth'});
 }
 function collapseFeature(){
  const box=content.querySelector('.filmPlayer'),movie=box.querySelector('video');
- movie.pause();movie.removeAttribute('src');movie.load();
+ resetPlayback(movie);movie.pause();movie.removeAttribute('src');movie.load();
  box.remove();
  content.querySelector('[data-seek="'+box.dataset.at+'"]').focus();
 }
