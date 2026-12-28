@@ -210,6 +210,7 @@ function flipTake(playIfRunning=true,target){
  stopVideo();
  stack.dataset.take=active;
  stack.querySelector('.player').outerHTML=screen(next);
+ preparePlayer(stack.querySelector('video'),next);
  refreshTakes();
  fanCards(stack,card);
  if(resumeClip)start(next);
@@ -284,6 +285,9 @@ function renderPanel(keep=false){
  mountPrompts(item,openPrompts);
  copyEditor.attach();
  if(feature)setFeatureTitle(feature);
+ const mainVideo=content.querySelector('.player video');
+ if(mainVideo)preparePlayer(mainVideo,mainVideo.parentElement.querySelector('.playFilm').dataset.play);
+ if(feature)updateQualityLabel(feature.querySelector('video'));
  stylePromptText();
  refreshTakes();
  if(!panel.open)panel.showModal();panel.scrollTop=s;if(!keep)$('.close').focus({preventScroll:true});

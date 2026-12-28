@@ -148,6 +148,7 @@ function playFeature(button){
   content.querySelector('.review').before(box);
  }
  const v=box.querySelector('video'),message=box.querySelector('p');
+ preparePlayer(v,'features-'+item);
  pauseAll(v);
  box.dataset.at=button.dataset.seek;
  setFeatureTitle(box);

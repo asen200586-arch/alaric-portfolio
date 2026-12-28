@@ -83,7 +83,12 @@ body{font-family:Kanit,var(--cn)}
 .sampleCard .art .images{filter:none}
 .sampleCard .art .action,.sampleSlot .sampleLink{bottom:4%;height:17%;min-height:30px;padding-block:0;display:flex;align-items:center}
 #panel.cuts .cols{grid-template-columns:minmax(0,min(45%,46svh,430px)) minmax(0,1fr);align-items:center;gap:5%}
-#panel.cuts video:not([src]){object-fit:cover;object-position:79% center}
+#panel.cuts video:not([controls]){object-fit:cover;object-position:79% center}
+.player .qualitySwitch,.filmPlayer .qualitySwitch{font:500 13px/1.25 Inter,sans-serif;color:#fff;background:rgba(12,12,14,.74);border:1px solid #fff5;border-radius:20px;padding:8px 12px;white-space:nowrap}
+.player .qualitySwitch{position:absolute;right:12px;top:12px;z-index:1;transition:opacity .16s}
+.player video[controls]~.qualitySwitch:not(:focus){opacity:0;pointer-events:none}
+.player:hover video[controls]~.qualitySwitch:not(:focus){opacity:1;pointer-events:auto}
+.filmPlayer header strong{flex:1}
 #panel.cuts .playFilm{place-items:end start;padding:5%}
 #panel.cuts .notes h3{margin:8px 0 12px}
 @media(max-width:730px){
