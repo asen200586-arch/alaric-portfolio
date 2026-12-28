@@ -139,7 +139,7 @@ function catalog(){
  copyEditor.syncList();
 }
 function stopVideo(){
- for(const v of panel.querySelectorAll('video')){resetPlayback(v);v.pause();v.removeAttribute('src');v.load();v.remove()}
+ for(const v of panel.querySelectorAll('video')){v.dispatchEvent(new Event('clipclose'));resetPlayback(v);v.pause();v.removeAttribute('src');v.load();v.remove()}
 }
 function screen(k){
  let [time,[w,h]]=media[k];
@@ -319,6 +319,7 @@ function renderSettings(){
   <button class="dismiss" aria-label="${tr('关闭设置|Close settings')}">×</button></header>`+
   group('lang','内页语言|Site language',languages.portfolio,[['zh','中文'],['en','English']])+
   group('theme','主题|Theme',document.documentElement.dataset.theme,[['dark','黑色|Dark'],['light','白色|Light']])+
+  (window.portfolioStats?.settings(group) || '')+
   (copyEditor.local?group('edit','编辑文案|Edit text',copyEditor.editing?'on':'off',[['off','关闭|Off'],['on','开启|On']]):'');
 }
 preferences.onclick=e=>{
@@ -338,6 +339,7 @@ preferences.onclick=e=>{
   try{localStorage.setItem('alaric.theme',b.value)}catch{}
  }
  if(name==='edit')copyEditor.setEditing(b.value==='on');
+ if(name==='stats')window.portfolioStats?.set(b.value==='on');
  renderSettings();
  preferences.querySelector('[data-setting="'+name+'"][aria-pressed=true]').focus({preventScroll:true});
 };

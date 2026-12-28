@@ -50,6 +50,7 @@ function resetPlayback(v) {
 }
 
 function playMedia(v, key, at, failed, playing, reload = false) {
+  v.dispatchEvent(new Event('cliprequest'));
   resetPlayback(v);
   const request = v.playRequest = {};
   const active = () => v.isConnected && v.playRequest === request;
@@ -62,6 +63,7 @@ function playMedia(v, key, at, failed, playing, reload = false) {
     const current = () => active() && v.getAttribute('src') === src;
     const onError = () => {
       if (!current()) return;
+      v.dispatchEvent(new Event(original ? 'clipfallback' : 'clipfailure'));
       clearTimeout(v.guard);
       if (original) {
         target = v.pendingSeek ?? v.currentTime;

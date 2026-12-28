@@ -160,6 +160,7 @@ function playFeature(button){
 }
 function collapseFeature(){
  const box=content.querySelector('.filmPlayer'),movie=box.querySelector('video');
+ movie.dispatchEvent(new Event('clipclose'));
  resetPlayback(movie);movie.pause();movie.removeAttribute('src');movie.load();
  box.remove();
  content.querySelector('[data-seek="'+box.dataset.at+'"]').focus();
